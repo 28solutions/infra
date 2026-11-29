@@ -1,3 +1,13 @@
 {
-	"$schema": "https://docs.renovatebot.com/renovate-schema.json"
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", ":semanticCommits"],
+	"customManagers": [
+		{
+			"customType": "regex",
+			"description": "Docker images passed to the docker-http-service module",
+			"managerFilePatterns": ["/^services/[^/]+\\.tf$/"],
+			"matchStrings": ["\\bimage\\s*=\\s*\"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
+			"datasourceTemplate": "docker"
+		}
+	]
 }
