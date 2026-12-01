@@ -51,3 +51,9 @@ variable "path" {
   description = "Traefik rule path"
   default     = ""
 }
+
+variable "path_prefix" {
+  type        = bool
+  description = "Match path and its sub-paths"
+  default     = false
+}

@@ -10,9 +10,10 @@ module "wordle_solver_api" {
   internal_port = 8080
   network       = docker_network.www.name
 
-  hosts   = [local.wordle_solver_host]
-  methods = ["POST"]
-  path    = "/suggestions"
+  hosts       = [local.wordle_solver_host]
+  methods     = ["GET", "POST"]
+  path        = "/suggestions"
+  path_prefix = true
 }
 
 module "wordle_solver_ui" {

@@ -6,7 +6,11 @@ locals {
   traefik_router = "${local.clean_host}-${local.clean_methods}${local.clean_path != "" ? "-" : ""}${local.clean_path}"
 
   traefik_hosts_rule = join(" || ", formatlist("Host(`%s`)", var.hosts))
-  traefik_path_rule  = var.path == "" ? "" : " && Path(`${var.path}`)"
+  traefik_path_rule = (
+    var.path == "" ? "" :
+    var.path_prefix ? " && (Path(`${var.path}`) || PathPrefix(`${var.path}/`))" :
+    " && Path(`${var.path}`)"
+  )
 
   traefik_methods_rule = join(
     " || ",
