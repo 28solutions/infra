@@ -3,7 +3,7 @@ exporters:
     endpoint: ${replace(logs_endpoint, "/loki/api/v1/push", "/otlp")}
     headers:
       X-Auth-Token: ${token}
-  prometheusremotewrite:
+  prometheus_remote_write:
     endpoint: ${metrics_endpoint}
     headers:
       X-Auth-Token: ${token}

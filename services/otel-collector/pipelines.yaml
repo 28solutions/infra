@@ -7,7 +7,7 @@ service:
     metrics:
       receivers: [otlp]
       processors: [filter/dockerproxy, batch]
-      exporters: [prometheusremotewrite]
+      exporters: [prometheus_remote_write]
     traces:
       receivers: [otlp]
       processors: [batch]
