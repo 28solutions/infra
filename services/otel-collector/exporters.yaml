@@ -2,12 +2,12 @@ exporters:
   otlphttp/logs:
     endpoint: ${replace(logs_endpoint, "/loki/api/v1/push", "/otlp")}
     headers:
-      X-TOKEN: ${token}
+      X-Auth-Token: ${token}
   prometheusremotewrite:
     endpoint: ${metrics_endpoint}
     headers:
-      X-TOKEN: ${token}
+      X-Auth-Token: ${token}
   otlphttp/traces:
     endpoint: ${replace(traces_endpoint, "/v1/traces", "")}
     headers:
-      X-TOKEN: ${token}
+      X-Auth-Token: ${token}

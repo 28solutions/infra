@@ -1,18 +1,26 @@
 data "scaleway_account_project" "project" {}
 
-resource "scaleway_cockpit_token" "traefik" {
-  project_id = data.scaleway_account_project.project.project_id
-  name       = "traefik"
+resource "scaleway_iam_application" "otel_collector" {
+  name = "OpenTelemetry Collector"
+}
 
-  scopes {
-    write_logs    = true
-    write_metrics = true
-    write_traces  = true
+resource "scaleway_iam_policy" "otel_collector" {
+  name = "OpenTelemetry Collector"
+
+  application_id = scaleway_iam_application.otel_collector.id
+  rule {
+    project_ids          = [data.scaleway_account_project.project.project_id]
+    permission_set_names = ["ObservabilityFullAccess"]
   }
 }
 
-output "traefik_metrics_token" {
-  value     = scaleway_cockpit_token.traefik.secret_key
+resource "scaleway_iam_api_key" "otel_collector" {
+  application_id = scaleway_iam_application.otel_collector.id
+  description    = "Cockpit | OpenTelemetry Collector"
+}
+
+output "cockpit_push_secret_key" {
+  value     = scaleway_iam_api_key.otel_collector.secret_key
   sensitive = true
 }
 
