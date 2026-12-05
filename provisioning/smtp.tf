@@ -24,7 +24,7 @@ resource "scaleway_tem_domain_validation" "validation" {
 }
 
 resource "scaleway_iam_application" "smtp" {
-  for_each = toset(["Gitea", "Cartman"])
+  for_each = toset(["Gitea", "Cartman", "Stan"])
 
   name = each.key
 }
