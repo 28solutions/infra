@@ -1,5 +1,5 @@
 exporters:
-  otlphttp/logs:
+  otlp_http/logs:
     endpoint: ${replace(logs_endpoint, "/loki/api/v1/push", "/otlp")}
     headers:
       X-Auth-Token: ${token}
@@ -7,7 +7,7 @@ exporters:
     endpoint: ${metrics_endpoint}
     headers:
       X-Auth-Token: ${token}
-  otlphttp/traces:
+  otlp_http/traces:
     endpoint: ${replace(traces_endpoint, "/v1/traces", "")}
     headers:
       X-Auth-Token: ${token}
