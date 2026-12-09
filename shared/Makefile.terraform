@@ -4,6 +4,7 @@ color ?= 1
 
 ifdef CI
 	export TF_PLUGIN_CACHE_DIR=../shared/tf-providers
+	tf_init_params += -lockfile=readonly
 endif
 
 has_1p_creds := 0
