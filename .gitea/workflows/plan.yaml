@@ -4,6 +4,12 @@ on:
     # Renovate branches are only linted (lint.yaml); main and other branches
     # are planned.
     branches-ignore: ['renovate/**']
+# Plans take the Terraform state lock: run them one at a time rather than
+# racing for it. A run is never cancelled midway, which could leave the
+# lock behind; a newer push only replaces a run still waiting.
+concurrency:
+  group: terraform-plan
+  cancel-in-progress: false
 jobs:
   plan:
     name: plan
