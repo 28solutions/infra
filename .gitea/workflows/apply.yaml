@@ -8,28 +8,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Install Terraform
-      uses: hashicorp/setup-terraform@v4
+      uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
       with:
         terraform_wrapper: false
         terraform_version: v1.17.3
     - name: Install Python
       id: python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: '3.15'
     - name: Install 1Password CLI
-      uses: 1password/install-cli-action@v4
+      uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4
     - name: Cache Terraform providers
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: shared/tf-providers
         key: tf-providers-${{ hashFiles('**/.terraform.lock.hcl') }}
         restore-keys: tf-providers-
     - name: Cache Python virtualenv
       id: venv-cache
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: deployment/.venv
         key: deployment-venv-${{ steps.python.outputs.python-version }}-${{ hashFiles('deployment/requirements.txt') }}
@@ -37,7 +37,7 @@ jobs:
       if: steps.venv-cache.outputs.cache-hit == 'true'
       run: touch deployment/.venv
     - name: Cache Ansible Galaxy roles
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ~/.ansible/roles
         key: ansible-roles-${{ hashFiles('deployment/requirements.yaml') }}
