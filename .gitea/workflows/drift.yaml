@@ -1,7 +1,9 @@
 name: Detect Drift
 on:
   schedule:
-    - cron: '0 1 * * *' # 02:00 Europe/Brussels (CET); off by 1h during CEST
+    # After Renovate's 05:30 Europe/Brussels run and the plan its merges
+    # start, so a failure also flags merged changes still to apply.
+    - cron: '0 6 * * *' # 07:00 Europe/Brussels (CET); 08:00 during CEST
 jobs:
   detect-drift:
     name: detect-drift
