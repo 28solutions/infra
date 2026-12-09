@@ -1,6 +1,13 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", ":semanticCommits"],
+	"packageRules": [
+		{
+			"description": "Hold HashiCorp updates until HCSEC-2026-64 key rotation is confirmed",
+			"matchPackageNames": ["hashicorp/**"],
+			"dependencyDashboardApproval": true
+		}
+	],
 	"customManagers": [
 		{
 			"customType": "regex",
