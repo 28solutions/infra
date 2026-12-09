@@ -1,7 +1,9 @@
 name: Terraform Plan
 on:
   push:
-    branches: ['**']
+    # Renovate branches are only linted (lint.yaml); main and other branches
+    # are planned.
+    branches-ignore: ['renovate/**']
 jobs:
   plan:
     name: plan

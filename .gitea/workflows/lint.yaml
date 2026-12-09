@@ -1,7 +1,10 @@
 name: Lint
+# Renovate branches only get linted: plan.yaml skips them, since each plan
+# refreshes every provider and runs Ansible in check mode against the hosts.
+# Lint needs neither the state backend nor 1Password.
 on:
   push:
-    branches: ['**']
+    branches: ['renovate/**']
 jobs:
   lint:
     name: Lint
