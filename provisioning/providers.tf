@@ -10,7 +10,7 @@ terraform {
     }
     acme = {
       source  = "vancluever/acme"
-      version = "3.6.0"
+      version = "3.7.0"
     }
     onepassword = {
       source  = "1Password/onepassword"

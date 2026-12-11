@@ -1,5 +1,5 @@
 resource "docker_image" "reverse_proxy" {
-  name         = "traefik:v3.8.1"
+  name         = "traefik:v3.8.2"
   keep_locally = true
 }
 
