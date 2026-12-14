@@ -1,7 +1,7 @@
 name: Detect Drift
 on:
   schedule:
-    # After Renovate's 06:00 Europe/Brussels run and the plan its merges
+    # After Renovate's 05:00 UTC run and the plan its merges
     # start, so a failure also flags merged changes still to apply.
     - cron: '0 6 * * *' # 07:00 Europe/Brussels (CET); 08:00 during CEST
 jobs:
