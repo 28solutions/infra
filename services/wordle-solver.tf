@@ -5,7 +5,7 @@ locals {
 module "wordle_solver_api" {
   source = "./docker-http-service"
 
-  image         = "stephdewit/wordle-solver:0.4.8"
+  image         = "stephdewit/wordle-solver:0.4.9"
   container     = "wordle-solver-api"
   internal_port = 8080
   network       = docker_network.www.name
@@ -19,7 +19,7 @@ module "wordle_solver_api" {
 module "wordle_solver_ui" {
   source = "./docker-http-service"
 
-  image         = "stephdewit/wordle-solver-ui:0.4.8"
+  image         = "stephdewit/wordle-solver-ui:0.4.9"
   container     = "wordle-solver-ui"
   internal_port = 80
   network       = docker_network.www.name
