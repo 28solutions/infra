@@ -47,4 +47,4 @@ versions:
 # so their version bumps already show there without the hash noise.
 pending:
 	git pull --ff-only
-	git diff $$(git describe --tags --abbrev=0).. -- . ':(exclude)*.terraform.lock.hcl'
+	git --no-pager diff $$(git describe --tags --abbrev=0).. -- . ':(exclude)*.terraform.lock.hcl'
